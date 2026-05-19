@@ -16,18 +16,18 @@ st.markdown("""
     body { font-family: 'Times New Roman', serif; }
     .main-title {
         text-align: center; font-size: 22px; font-weight: bold;
-        text-decoration: underline; margin-bottom: 20px; color:2C5EAD ;
+        text-decoration: underline; margin-bottom: 20px; color: #ffffff;
     }
     .section-header {
         font-weight: bold; font-size: 15px; margin-top: 18px;
-        margin-bottom: 6px; color: #1a1a1a;
+        margin-bottom: 6px; color: #ffffff;
     }
     .stTable thead tr th {
         background-color: #2c5282 !important; color: white !important;
         font-weight: bold;
     }
     .info-box {
-        background: #f8f9fa; border: 1px solid #dee2e6;
+        background: #000000; border: 1px solid #dee2e6;
         border-radius: 6px; padding: 16px; margin-bottom: 12px;
     }
     .bullet-item { margin-left: 24px; margin-bottom: 4px; }
@@ -73,24 +73,24 @@ defaults = {
         "Mahasiswa mampu mengevaluasi performa model machine learning.",
         "Mahasiswa mampu membuat project machine learning berbasis studi kasus nyata.",
     ]),
-    # Materi perkuliahan (16 minggu)
+    # Materi perkuliahan (format: Minggu|Materi)
     "materi": "\n".join([
-        "Kontrak kuliah dan pengantar Machine Learning",
-        "Jenis-jenis Machine Learning",
-        "Data preprocessing dan feature engineering",
-        "Regresi Linear",
-        "Logistic Regression",
-        "Decision Tree dan Random Forest",
-        "Evaluasi model machine learning",
-        "ETS",
-        "K-Nearest Neighbor (KNN)",
-        "Support Vector Machine (SVM)",
-        "Clustering K-Means",
-        "Principal Component Analysis (PCA)",
-        "Implementasi project machine learning",
-        "Visualisasi dan interpretasi hasil",
-        "Presentasi project",
-        "EAS",
+        "1|Kontrak kuliah dan pengantar Machine Learning",
+        "2|Jenis-jenis Machine Learning",
+        "3|Data preprocessing dan feature engineering",
+        "4|Regresi Linear",
+        "5|Logistic Regression",
+        "6|Decision Tree dan Random Forest",
+        "7|Evaluasi model machine learning",
+        "8|ETS",
+        "9|K-Nearest Neighbor (KNN)",
+        "10|Support Vector Machine (SVM)",
+        "11|Clustering K-Means",
+        "12|Principal Component Analysis (PCA)",
+        "13|Implementasi project machine learning",
+        "14|Visualisasi dan interpretasi hasil",
+        "15|Presentasi project",
+        "16|EAS",
     ]),
     # Metode Pembelajaran
     "metode": "\n".join([
@@ -213,8 +213,9 @@ with st.sidebar:
         st.session_state.cpmk = st.text_area("CPMK (1 baris = 1 poin)", st.session_state.cpmk, height=160)
 
     with st.expander("C. Materi Perkuliahan", expanded=False):
+        st.caption("Format: Minggu|Materi")
         st.session_state.materi = st.text_area(
-            "Materi (16 baris, urut Minggu 1–16)", st.session_state.materi, height=280)
+            "Format: Minggu|Materi", st.session_state.materi, height=280)
 
     with st.expander("D. Metode Pembelajaran", expanded=False):
         st.session_state.metode = st.text_area("Metode (1 baris = 1 poin)", st.session_state.metode, height=130)
@@ -265,8 +266,8 @@ table_html = '<table style="width:100%;border-collapse:collapse;margin-bottom:18
 table_html += '<tr><th style="background:#2c5282;color:#fff;padding:8px 12px;border:1px solid #aaa;width:35%">Komponen</th>'
 table_html += '<th style="background:#2c5282;color:#fff;padding:8px 12px;border:1px solid #aaa;">Keterangan</th></tr>'
 for k, v in info_rows:
-    table_html += f'<tr><td style="padding:7px 12px;border:1px solid #ccc;font-weight:bold;">{k}</td>'
-    table_html += f'<td style="padding:7px 12px;border:1px solid #ccc;">{v}</td></tr>'
+    table_html += f'<tr><td style="padding:7px 12px;border:1px solid #aaa;font-weight:bold;">{k}</td>'
+    table_html += f'<td style="padding:7px 12px;border:1px solid #aaa;">{v}</td></tr>'
 table_html += "</table>"
 st.markdown(table_html, unsafe_allow_html=True)
 st.markdown("<hr>", unsafe_allow_html=True)
@@ -283,14 +284,13 @@ st.markdown("<hr>", unsafe_allow_html=True)
 
 # ── C. Materi Perkuliahan ─────────────────────────────────────────────────
 section_title("C", "MATERI PERKULIAHAN")
-materi_items = parse_lines(st.session_state.materi)
+materi_pairs = parse_pairs(st.session_state.materi)
 materi_html = '<table style="width:100%;border-collapse:collapse;margin-bottom:10px;">'
 materi_html += '<tr><th style="background:#2c5282;color:#fff;padding:7px 12px;border:1px solid #aaa;width:18%">Minggu</th>'
 materi_html += '<th style="background:#2c5282;color:#fff;padding:7px 12px;border:1px solid #aaa;">Materi</th></tr>'
-for i, m in enumerate(materi_items, 1):
-    bg = "#f0f4f8" if i % 2 == 0 else "#ffffff"
-    materi_html += f'<tr style="background:{bg}"><td style="padding:7px 12px;border:1px solid #ccc;text-align:center;font-weight:bold;">{i}</td>'
-    materi_html += f'<td style="padding:7px 12px;border:1px solid #ccc;">{m}</td></tr>'
+for minggu, materi in materi_pairs:
+    materi_html += f'<tr><td style="padding:7px 12px;border:1px solid #aaa;text-align:center;font-weight:bold;">{minggu}</td>'
+    materi_html += f'<td style="padding:7px 12px;border:1px solid #aaa;">{materi}</td></tr>'
 materi_html += "</table>"
 st.markdown(materi_html, unsafe_allow_html=True)
 
@@ -313,10 +313,9 @@ pen_html = '<table style="width:100%;border-collapse:collapse;margin-bottom:10px
 pen_html += '<tr><th style="background:#2c5282;color:#fff;padding:7px 12px;border:1px solid #aaa;">Komponen Penilaian</th>'
 pen_html += '<th style="background:#2c5282;color:#fff;padding:7px 12px;border:1px solid #aaa;width:20%">Bobot</th></tr>'
 for i, (k, v) in enumerate(penilaian_pairs):
-    bg = "#f0f4f8" if i % 2 == 0 else "#ffffff"
     bold = "font-weight:bold;" if k.lower() == "total" else ""
-    pen_html += f'<tr style="background:{bg}"><td style="padding:7px 12px;border:1px solid #ccc;{bold}">{k}</td>'
-    pen_html += f'<td style="padding:7px 12px;border:1px solid #ccc;text-align:center;{bold}">{v}</td></tr>'
+    pen_html += f'<tr><td style="padding:7px 12px;border:1px solid #aaa;{bold}">{k}</td>'
+    pen_html += f'<td style="padding:7px 12px;border:1px solid #aaa;text-align:center;{bold}">{v}</td></tr>'
 pen_html += "</table>"
 st.markdown(pen_html, unsafe_allow_html=True)
 
@@ -328,9 +327,8 @@ krit_html = '<table style="width:100%;border-collapse:collapse;margin-bottom:10p
 krit_html += '<tr><th style="background:#2c5282;color:#fff;padding:7px 12px;border:1px solid #aaa;width:12%">Skor</th>'
 krit_html += '<th style="background:#2c5282;color:#fff;padding:7px 12px;border:1px solid #aaa;">Deskripsi</th></tr>'
 for i, (s, d) in enumerate(kriteria_pairs):
-    bg = "#f0f4f8" if i % 2 == 0 else "#ffffff"
-    krit_html += f'<tr style="background:{bg}"><td style="padding:7px 12px;border:1px solid #ccc;text-align:center;font-weight:bold;">{s}</td>'
-    krit_html += f'<td style="padding:7px 12px;border:1px solid #ccc;">{d}</td></tr>'
+    krit_html += f'<tr><td style="padding:7px 12px;border:1px solid #aaa;text-align:center;font-weight:bold;">{s}</td>'
+    krit_html += f'<td style="padding:7px 12px;border:1px solid #aaa;">{d}</td></tr>'
 krit_html += "</table>"
 st.markdown(krit_html, unsafe_allow_html=True)
 
@@ -477,16 +475,16 @@ def build_docx():
     # C. Materi
     doc.add_paragraph()
     add_section("C", "MATERI PERKULIAHAN")
-    materi_items = parse_lines(st.session_state.materi)
+    materi_pairs = parse_pairs(st.session_state.materi)
     tbl2 = doc.add_table(rows=1, cols=2)
     tbl2.style = "Table Grid"
     h2 = tbl2.rows[0].cells
     add_bold_cell(h2[0], "Minggu", bg=HEADER_BG, align=WD_ALIGN_PARAGRAPH.CENTER)
     add_bold_cell(h2[1], "Materi", bg=HEADER_BG)
-    for i, m in enumerate(materi_items, 1):
+    for minggu, materi in materi_pairs:
         row = tbl2.add_row().cells
-        add_cell(row[0], str(i), align=WD_ALIGN_PARAGRAPH.CENTER)
-        add_cell(row[1], m)
+        add_cell(row[0], minggu, align=WD_ALIGN_PARAGRAPH.CENTER, bold=True)
+        add_cell(row[1], materi)
     doc.add_paragraph()
 
     # D. Metode
