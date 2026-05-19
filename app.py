@@ -16,7 +16,7 @@ st.markdown("""
     body { font-family: 'Times New Roman', serif; }
     .main-title {
         text-align: center; font-size: 22px; font-weight: bold;
-        text-decoration: underline; margin-bottom: 20px; color: #1a1a1a;
+        text-decoration: underline; margin-bottom: 20px; color:2C5EAD ;
     }
     .section-header {
         font-weight: bold; font-size: 15px; margin-top: 18px;
